@@ -49,6 +49,11 @@ on:
         required: false
         type: boolean
         default: false
+      always_on_top:
+        description: "Always on top"
+        required: false
+        type: boolean
+        default: true
       hide_title_bar:
         description: "Hide title bar (macOS only)"
         required: false
@@ -112,6 +117,7 @@ jobs:
           INPUT_MIN_HEIGHT: ${{ inputs.min_height }}
           INPUT_APP_VERSION: ${{ inputs.app_version }}
           INPUT_FULLSCREEN: ${{ inputs.fullscreen }}
+          INPUT_ALWAYS_ON_TOP: ${{ inputs.always_on_top }}
           INPUT_HIDE_TITLE_BAR: ${{ inputs.hide_title_bar }}
           INPUT_NEW_WINDOW: ${{ inputs.new_window }}
           INPUT_MULTI_ARCH: ${{ inputs.multi_arch }}
@@ -145,6 +151,10 @@ jobs:
 
           if [ "$INPUT_FULLSCREEN" == "true" ]; then
             ARGS+=("--fullscreen")
+          fi
+
+          if [ "$INPUT_ALWAYS_ON_TOP" == "true" ]; then
+            ARGS+=("--always-on-top")
           fi
 
           if [ "$INPUT_HIDE_TITLE_BAR" == "true" ]; then
@@ -182,6 +192,7 @@ jobs:
           INPUT_MIN_HEIGHT: ${{ inputs.min_height }}
           INPUT_APP_VERSION: ${{ inputs.app_version }}
           INPUT_FULLSCREEN: ${{ inputs.fullscreen }}
+          INPUT_ALWAYS_ON_TOP: ${{ inputs.always_on_top }}
           INPUT_HIDE_TITLE_BAR: ${{ inputs.hide_title_bar }}
           INPUT_NEW_WINDOW: ${{ inputs.new_window }}
           INPUT_MULTI_ARCH: ${{ inputs.multi_arch }}
@@ -216,6 +227,10 @@ jobs:
 
           if ($env:INPUT_FULLSCREEN -eq "true") {
             $args += "--fullscreen"
+          }
+
+          if ($env:INPUT_ALWAYS_ON_TOP -eq "true") {
+            $args += "--always-on-top"
           }
 
           if ($env:INPUT_HIDE_TITLE_BAR -eq "true") {
